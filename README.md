@@ -153,7 +153,7 @@ the most frequently published.
 
 ---
 
-### 3. List all languages the World Bank publishes documents in
+### 3. Find documents about education financing in Sub-Saharan Africa published between 2019 and 2022.
 
 ```
 Tools available: ['search_documents', 'filter_documents', 'get_document', 'get_facets']
@@ -161,39 +161,31 @@ Tools available: ['search_documents', 'filter_documents', 'get_document', 'get_f
 [Iteration 1] Calling LLM...
   → Tool call: get_facets({
   "input": {
-    "field": "lang_exact"
+    "field": "theme_exact"
   }
 })
-  ← Result preview: {"total_documents": 593267, "facets": {"lang_exact": [
-      {"value": "English", "count": 550346},
-      {"value": "French", "count": 15973},
-      {"value": "Spanish", "count": 10046},
-      {"value": "Arabic", "count": 2926},
-      {"value": "Portuguese", "count": 2723} ...]}}
-
+  ← Result preview: {"total_documents": 593267, "facets": {"theme_exact": [{"value": "FY17 - Climate change", "count": 185763}, {"value": "FY17 - Rural Development", "count": 153249}, {"value": "FY17 - Mitigation", "count": 149746}, {"value": "FY17 - Adaptation", "count": 142726}, {"value": "FY17 - Jobs", "count": 1229...
 [Iteration 2] Calling LLM...
+  → Tool call: filter_documents({
+  "input": {
+    "country": "Sub-Saharan Africa",
+    "end_date": "2022-12-31",
+    "query": "education financing",
+    "start_date": "2019-01-01",
+    "topic": "Education"
+  }
+})
+  ← Result preview: {"total": 1334, "returned": 5, "documents": [{"id": "31210440", "admreg": "Other", "count": "World", "docty": "Report", "lang": "English", "entityids": {"entityid": "090224b086e41af1_1_0"}, "docdt": "2019-06-28T04:00:00Z", "majdocty": "Publications & Research", "abstracts": {"cdata!": "Sub-Saharan A...
+[Iteration 3] Calling LLM...
 
 ────────────────────────────────────────────────────────────
 FINAL ANSWER:
 ────────────────────────────────────────────────────────────
-The World Bank publishes documents in the following languages:
+Documents about education financing in Sub-Saharan Africa published between 2019 and 2022:
 
-1.  English (550,346)        16. Ukrainian (160)
-2.  French (15,973)          17. English|French (156)
-3.  Spanish (10,046)         18. Albanian (154)
-4.  Arabic (2,926)           19. German (143)
-5.  Portuguese (2,723)       20. Thai (140)
-6.  Russian (2,119)          21. Serbian (131)
-7.  Chinese (1,936)          22. Laotian (129)
-8.  Vietnamese (765)         23. Bosnian (117)
-9.  Bahasa Indonesian (724)  24. English|Vietnamese (116)
-10. Romanian (629)           25. Polish (111)
-11. Japanese (379)           26. Croatian (110)
-12. Turkish (336)            27. Dari (109)
-13. Chinese|English (292)    28. Bulgarian (100)
-14. Khmer (209)              29. Armenian (98)
-15. Mongolian (170)          30. English|Russian (94)
-
-Note: some documents are published in multiple languages, indicated by
-the "|" symbol (e.g. "Chinese|English").
+1. Early-Stage Financing in Green Sectors in Sub-Saharan Africa (June 28, 2019)
+2. The Skills Balancing Act in Sub-Saharan Africa: Investing in Skills for Productivity, Inclusivity, and Adaptability (December 31, 2019)
+3. Togo - COVID-19 Education Response Project (August 18, 2020)
+4. Uganda - COVID-19 Emergency Education Response Project (August 31, 2020)
+5. Disclosable Restructuring Paper - Sudan Basic Education Emergency Support (February 12, 2021)
 ```
