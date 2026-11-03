@@ -214,3 +214,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Praxis vault state: machine-written, kept on disk, never committed
+/STATE.md
+/TASKS.md
+/TASKS-ARCHIVE.md
